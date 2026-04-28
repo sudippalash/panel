@@ -1,6 +1,6 @@
 import { Link } from '@inertiajs/react';
 import { Button, Typography, Alert } from 'antd';
-import AuthLayout from '../../Layouts/AuthLayout';
+import AuthLayout from '@layouts/AuthLayout';
 
 const { Title, Text } = Typography;
 

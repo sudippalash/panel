@@ -1,7 +1,7 @@
 import { Link } from '@inertiajs/react';
 import { Button, Form, Input, Typography, message } from 'antd';
 import { useForm } from '@inertiajs/react';
-import AuthLayout from '../../Layouts/AuthLayout';
+import AuthLayout from '@layouts/AuthLayout';
 
 const { Title, Text } = Typography;
 
