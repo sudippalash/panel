@@ -8,6 +8,7 @@
         @php
             $viteAttributes = defined('VITE_SERVER_URL') ? "tsrc=\"{$ENV}\"" : '';
         @endphp
+        @routes
         @viteReactRefresh
         @vite(['resources/css/app.css', 'resources/js/app.jsx'])
     </head>

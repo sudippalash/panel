@@ -13,7 +13,8 @@
         "inertiajs/inertia-laravel": "*",
         "laravel/fortify": "*",
         "laravel/framework": "^13.0",
-        "laravel/tinker": "^3.0"
+        "laravel/tinker": "^3.0",
+        "tightenco/ziggy": "^2.6"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
