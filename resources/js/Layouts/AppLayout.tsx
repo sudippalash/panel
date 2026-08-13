@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "@inertiajs/react";
+import { Link, router } from "@inertiajs/react";
 import { route } from "ziggy-js";
 import {
     Layout,
@@ -34,9 +34,15 @@ const menuItems = [
         key: "logout",
         icon: <LogoutOutlined />,
         label: (
-            <Link href={route("logout")}>
+            <a
+                href="#"
+                onClick={(e) => {
+                    e.preventDefault();
+                    router.post(route("logout"));
+                }}
+            >
                 Logout
-            </Link>
+            </a>
         ),
     },
     // {
