@@ -3,23 +3,38 @@ import { Button, Form, Input, Typography } from 'antd';
 import { useForm } from '@inertiajs/react';
 import AuthLayout from '@layouts/AuthLayout';
 
-const { Title, Text } = Typography;
+const { Text } = Typography;
 
-export default function ResetPassword({ token, email }) {
-    const { data, setData, post, processing, errors } = useForm({
-        token: token,
-        email: email || '',
+interface RegisterForm {
+    name: string;
+    email: string;
+    password: string;
+    password_confirmation: string;
+}
+
+export default function Register() {
+    const { data, setData, post, processing, errors } = useForm<RegisterForm>({
+        name: '',
+        email: '',
         password: '',
         password_confirmation: '',
     });
 
     const submit = () => {
-        post('/reset-password');
+        post('/register');
     };
 
     return (
-        <AuthLayout title="Reset Password">
+        <AuthLayout title="Register">
             <Form layout="vertical" onFinish={submit}>
+                <Form.Item label="Name" validateStatus={errors.name ? 'error' : ''} help={errors.name}>
+                    <Input
+                        value={data.name}
+                        onChange={(e) => setData('name', e.target.value)}
+                        placeholder="Full name"
+                    />
+                </Form.Item>
+
                 <Form.Item label="Email" validateStatus={errors.email ? 'error' : ''} help={errors.email}>
                     <Input
                         type="email"
@@ -33,7 +48,7 @@ export default function ResetPassword({ token, email }) {
                     <Input.Password
                         value={data.password}
                         onChange={(e) => setData('password', e.target.value)}
-                        placeholder="New password"
+                        placeholder="Password"
                     />
                 </Form.Item>
 
@@ -47,14 +62,14 @@ export default function ResetPassword({ token, email }) {
 
                 <Form.Item>
                     <Button type="primary" htmlType="submit" loading={processing} block size="large">
-                        Reset Password
+                        Register
                     </Button>
                 </Form.Item>
             </Form>
 
             <div style={{ textAlign: 'center', marginTop: 16 }}>
                 <Link href="/login">
-                    <Button type="link">Back to login</Button>
+                    <Button type="link">Already have an account? Login</Button>
                 </Link>
             </div>
         </AuthLayout>

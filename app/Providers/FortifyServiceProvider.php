@@ -35,13 +35,13 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::resetUserPasswordsUsing(ResetUserPassword::class);
         Fortify::redirectUserForTwoFactorAuthenticationUsing(RedirectIfTwoFactorAuthenticatable::class);
 
-        Fortify::loginView(fn () => inertia('auth/Login'));
-        Fortify::registerView(fn () => inertia('auth/Register'));
-        Fortify::requestPasswordResetLinkView(fn () => inertia('auth/ForgotPassword'));
-        Fortify::resetPasswordView(fn ($request) => inertia('auth/ResetPassword', ['token' => $request->route('token'), 'email' => $request->email]));
-        Fortify::verifyEmailView(fn () => inertia('auth/VerifyEmail'));
-        Fortify::confirmPasswordView(fn () => inertia('auth/ConfirmPassword'));
-        Fortify::twoFactorChallengeView(fn () => inertia('auth/TwoFactorChallenge'));
+        Fortify::loginView(fn () => inertia('Auth/Login'));
+        Fortify::registerView(fn () => inertia('Auth/Register'));
+        Fortify::requestPasswordResetLinkView(fn () => inertia('Auth/ForgotPassword'));
+        Fortify::resetPasswordView(fn ($request) => inertia('Auth/ResetPassword', ['token' => $request->route('token'), 'email' => $request->email]));
+        Fortify::verifyEmailView(fn () => inertia('Auth/VerifyEmail'));
+        Fortify::confirmPasswordView(fn () => inertia('Auth/ConfirmPassword'));
+        Fortify::twoFactorChallengeView(fn () => inertia('Auth/TwoFactorChallenge'));
 
         RateLimiter::for('login', function (Request $request) {
             $throttleKey = Str::transliterate(Str::lower($request->input(Fortify::username())).'|'.$request->ip());

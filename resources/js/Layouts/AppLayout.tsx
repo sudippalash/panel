@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { Link } from "@inertiajs/react";
+import { useState } from "react";
+import { Link, router } from "@inertiajs/react";
 import { route } from "ziggy-js";
 import {
     Layout,
@@ -7,6 +7,7 @@ import {
     Button,
     theme,
 } from "antd";
+import type { ReactNode } from "react";
 
 import {
     MenuFoldOutlined,
@@ -33,9 +34,15 @@ const menuItems = [
         key: "logout",
         icon: <LogoutOutlined />,
         label: (
-            <Link href={route("logout")}>
+            <a
+                href="#"
+                onClick={(e) => {
+                    e.preventDefault();
+                    router.post(route("logout"));
+                }}
+            >
                 Logout
-            </Link>
+            </a>
         ),
     },
     // {
@@ -58,7 +65,11 @@ const menuItems = [
     // },
 ];
 
-export default function AppLayout({ children }) {
+interface AppLayoutProps {
+    children: ReactNode;
+}
+
+export default function AppLayout({ children }: AppLayoutProps) {
     const [collapsed, setCollapsed] = useState(false);
 
     const currentYear = new Date().getFullYear();
