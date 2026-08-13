@@ -1,12 +1,20 @@
 import { Link } from '@inertiajs/react';
-import { Button, Form, Input, Typography, message, Alert } from 'antd';
+import { Button, Form, Input, Typography, Alert } from 'antd';
 import { useForm } from '@inertiajs/react';
 import AuthLayout from '@layouts/AuthLayout';
 
-const { Title, Text } = Typography;
+const { Text } = Typography;
 
-export default function ForgotPassword({ status }) {
-    const { data, setData, post, processing, errors } = useForm({
+interface ForgotPasswordProps {
+    status?: string;
+}
+
+interface ForgotPasswordForm {
+    email: string;
+}
+
+export default function ForgotPassword({ status }: ForgotPasswordProps) {
+    const { data, setData, post, processing, errors } = useForm<ForgotPasswordForm>({
         email: '',
     });
 

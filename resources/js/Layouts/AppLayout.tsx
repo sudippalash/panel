@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link } from "@inertiajs/react";
 import { route } from "ziggy-js";
 import {
@@ -7,6 +7,7 @@ import {
     Button,
     theme,
 } from "antd";
+import type { ReactNode } from "react";
 
 import {
     MenuFoldOutlined,
@@ -58,7 +59,11 @@ const menuItems = [
     // },
 ];
 
-export default function AppLayout({ children }) {
+interface AppLayoutProps {
+    children: ReactNode;
+}
+
+export default function AppLayout({ children }: AppLayoutProps) {
     const [collapsed, setCollapsed] = useState(false);
 
     const currentYear = new Date().getFullYear();

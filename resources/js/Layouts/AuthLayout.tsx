@@ -1,9 +1,15 @@
 import { Link } from '@inertiajs/react';
 import { Card, Typography } from 'antd';
+import type { ReactNode } from 'react';
 
-const { Title, Text } = Typography;
+const { Title } = Typography;
 
-export default function AuthLayout({ children, title }) {
+interface AuthLayoutProps {
+    children: ReactNode;
+    title: string;
+}
+
+export default function AuthLayout({ children, title }: AuthLayoutProps) {
     return (
         <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f5f5f5' }}>
             <Card style={{ width: 400 }}>

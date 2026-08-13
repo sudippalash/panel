@@ -2,9 +2,13 @@ import { Link } from '@inertiajs/react';
 import { Button, Typography, Alert } from 'antd';
 import AuthLayout from '@layouts/AuthLayout';
 
-const { Title, Text } = Typography;
+const { Text } = Typography;
 
-export default function VerifyEmail({ status }) {
+interface VerifyEmailProps {
+    status?: string;
+}
+
+export default function VerifyEmail({ status }: VerifyEmailProps) {
     return (
         <AuthLayout title="Verify Email">
             {status === 'verification-link-sent' && (

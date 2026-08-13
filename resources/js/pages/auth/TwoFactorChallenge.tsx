@@ -3,10 +3,19 @@ import { Button, Form, Input, Typography, Alert } from 'antd';
 import { useForm } from '@inertiajs/react';
 import AuthLayout from '@layouts/AuthLayout';
 
-const { Title, Text } = Typography;
+const { Text } = Typography;
 
-export default function TwoFactorChallenge({ error }) {
-    const { data, setData, post, processing, errors } = useForm({
+interface TwoFactorChallengeProps {
+    error?: string;
+}
+
+interface TwoFactorChallengeForm {
+    code: string;
+    recovery_code: string;
+}
+
+export default function TwoFactorChallenge({ error }: TwoFactorChallengeProps) {
+    const { data, setData, post, processing, errors } = useForm<TwoFactorChallengeForm>({
         code: '',
         recovery_code: '',
     });
