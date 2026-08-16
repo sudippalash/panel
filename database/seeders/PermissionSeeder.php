@@ -27,7 +27,7 @@ class PermissionSeeder extends Seeder
         if (! empty($arrayPermissions)) {
             foreach ($arrayPermissions as $key => $apArr) {
                 foreach ($apArr as $ap) {
-                    $permissionData = Permission::updateOrCreate(['module' => $key, 'name' => $ap.' '.$key, 'guard_name' => config('role-creator.auth_guard_name')]);
+                    $permissionData = Permission::updateOrCreate(['module' => $key, 'name' => $ap.' '.$key, 'guard_name' => 'web']);
 
                     $ids[] = $permissionData->id;
                 }
