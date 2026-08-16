@@ -10,13 +10,13 @@ trait UserCreatorAndUpdater
     protected static function bootUserCreatorAndUpdater()
     {
         static::creating(function ($model) {
-            if ($user = Auth::guard('api')->user()) {
+            if ($user = Auth::guard('web')->user()) {
                 $model->created_by = $user->id;
             }
         });
 
         static::updating(function ($model) {
-            if ($user = Auth::guard('api')->user()) {
+            if ($user = Auth::guard('web')->user()) {
                 $model->updated_by = $user->id;
             }
         });
