@@ -16,6 +16,7 @@ import {
     UserOutlined,
     FileOutlined,
     LogoutOutlined,
+    TeamOutlined,
 } from "@ant-design/icons";
 
 const { Header, Sider, Content, Footer } = Layout;
@@ -27,6 +28,15 @@ const menuItems = [
         label: (
             <Link href={route("dashboard")}>
                 Dashboard
+            </Link>
+        ),
+    },
+    {
+        key: "roles",
+        icon: <TeamOutlined />,
+        label: (
+            <Link href={route("roles.index")}>
+                Roles
             </Link>
         ),
     },
